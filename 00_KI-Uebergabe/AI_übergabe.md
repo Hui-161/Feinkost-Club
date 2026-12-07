@@ -3,7 +3,7 @@
 Diese Datei ist der **gemeinsame Gedächtnisspeicher aller KI-Chats** zu diesem
 Projekt. Jede neue Sitzung liest **zuerst** diese Datei, bevor sie arbeitet, undträgt am Ende ihren eigenen Abschnitt unter §6 nach. So weiß jede Sitzung, wasvorher passiert ist, welche Regeln gelten und wo die Stolperfallen liegen.
 
-_Letzte Änderung: 2026-11-01_
+_Letzte Änderung: 2026-12-07_
 
 ---
 
