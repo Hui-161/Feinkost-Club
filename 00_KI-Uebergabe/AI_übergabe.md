@@ -3,7 +3,7 @@
 Diese Datei ist der **gemeinsame Gedächtnisspeicher aller KI-Chats** zu diesem
 Projekt. Jede neue Sitzung liest **zuerst** diese Datei, bevor sie arbeitet, undträgt am Ende ihren eigenen Abschnitt unter §6 nach. So weiß jede Sitzung, wasvorher passiert ist, welche Regeln gelten und wo die Stolperfallen liegen.
 
-_Letzte Änderung: 2026-12-07_
+_Letzte Änderung: 2026-12-10_
 
 ---
 
@@ -33,14 +33,14 @@ _Letzte Änderung: 2026-12-07_
 
 | Ordner / Datei            | Zweck                                                              | Stand |
 |---------------------------|-------------------------------------------------------------------|-------|
-| `index.html`              | Startseite „Feinkost Club \| Techno in Ballenstedt"; oben **Kasten „Nächster Rave"** (wird per Script automatisch aus der ersten kommenden `.event-card` gefüllt), darunter Sektion **„Nächste Raves"** (Termine als `.event-card` mit `data-start`/`data-end`; abgelaufene werden automatisch ausgeblendet). | aktiv |
+| `index.html`              | Startseite „Feinkost Club \| Techno in Ballenstedt" (Design „Wandplakat in Rot", seit 2026-12-10, **eigenes Inline-CSS, kein Tailwind**); oben **Kasten „Nächster Rave"** (rote Fläche) (wird per Script automatisch aus der ersten kommenden `.event-card` gefüllt), darunter Sektion **„Nächste Raves"** (Termine als `.event-card` mit `data-start`/`data-end`; abgelaufene werden automatisch ausgeblendet). | aktiv |
 | `legal.html`              | Impressum & Datenschutz.                                           | aktiv |
 | `CNAME`                   | `feinkost-club.de` — bindet GitHub Pages an die Domain. **Nicht löschen.** | aktiv |
 | `robots.txt`              | SEO: erlaubt alles, verweist auf Sitemap.                          | aktiv |
 | `sitemap.xml`             | SEO: listet `/` und `/legal.html`.                                 | aktiv |
 | `images/`                 | `hero-bg.webp` (Hero-Hintergrund), `logo.png` (freigestelltes Logo), `favicon-32/192/512.png`, `apple-touch-icon.png` (Favicon-Set). | aktiv |
 | `favicon.ico`, `site.webmanifest` | Favicon (16/32/48 px) und Web-Manifest (Name, Farben, Icons). | aktiv |
-| `fonts/`                  | Lokal gehostete Schriften (Inter, Space Grotesk) als `.woff2` — **bewusst lokal statt Google-Fonts-CDN (DSGVO).** | aktiv |
+| `fonts/`                  | Lokal gehostete Schriften als `.woff2` — **bewusst lokal statt Google-Fonts-CDN (DSGVO).** `index.html`: Anton, Barlow (400/600/700), Lizenztexte `OFL-Anton.txt`/`OFL-Barlow.txt`. `legal.html`: Inter, Space Grotesk. | aktiv |
 | `00_KI-Uebergabe/AI_übergabe.md` | Diese Übergabe-Datei.                                       | aktiv |
 
 ## 3. Verbindliche Regeln
@@ -48,8 +48,10 @@ _Letzte Änderung: 2026-12-07_
 - **Sprache der Website:** Deutsch (`<html lang="de">`). Alle Nutzertexte auf Deutsch.
 - **Kein Build, kein Framework-Build-Schritt:** reine statische Dateien. Was im
   Repo liegt, wird 1:1 ausgeliefert. Nichts „kompilieren".
-- **Styling:** **Tailwind via CDN** (`https://cdn.tailwindcss.com`), direkt im
-  HTML per Utility-Klassen. Kein separater CSS-Build.
+- **Styling:** `index.html` nutzt eigenes Inline-`<style>` (kein Framework, kein Tailwind mehr);
+  `legal.html` nutzt weiterhin **Tailwind via CDN** (`https://cdn.tailwindcss.com`).
+  Kein separater CSS-Build. Farben: Schwarz, Weiß, Grau `#a8a8a8`, Rot `#ee2b20` (Rot nur für
+  Kasten „Nächster Rave" und Ticket-Links).
 - **Schriften lokal lassen** (DSGVO). Keine Google-Fonts-/Fremd-CDN-Einbindung für
   Fonts hinzufügen.
 - **`CNAME` niemals entfernen oder ändern** — sonst bricht die Domain-Anbindung
@@ -59,8 +61,8 @@ _Letzte Änderung: 2026-12-07_
 - **Vorverkauf nur für Sonderveranstaltungen** (z. B. Druckausgleich, Vierte
   Dimension). **Classic Nights** (Betreiber 2026-11-01) und **Teenie-Partys**
   (Betreiber 2026-10-21) laufen **nur über die Abendkasse**: keine Ticket-Buttons,
-  keine toduu-Links, Badge „Nur Abendkasse", Subline „Kein Vorverkauf · Tickets nur
-  an der Abendkasse"; im JSON-LD `offers.availability` = `InStoreOnly` ohne `url`.
+  keine toduu-Links, Badge „Nur Abendkasse", Subline „Kein Vorverkauf, Tickets nur
+  an der Abendkasse" (seit dem Redesign mit Komma statt „·"); im JSON-LD `offers.availability` = `InStoreOnly` ohne `url`.
   Attribute an der Karte: `data-vorverkauf="nein"` = kein Ticket-Button (Classic
   Night **und** Teenie), `data-top="nein"` = nie im Kasten „Nächster Rave" oben
   (**nur** Teenie-Partys). Classic Nights werden oben angekündigt; der Kasten zeigt
@@ -126,6 +128,31 @@ _Letzte Änderung: 2026-12-07_
     pushen**, sofern der Betreiber nichts anderes wünscht.
 
 ## 6. Register der Sitzungen / Branches
+
+### redesign-startseite — Neues Design der Startseite „Wandplakat in Rot" (live auf `main`)
+- **Status:** auf `main` veröffentlicht (Betreiber hat Veröffentlichung ausdrücklich verlangt); Branch nur lokal.
+- **Zeitraum/Thema:** 2026-12-10. Betreiber wollte Optik und Wirkung sowie Termine/Tickets
+  überarbeiten, weiterhin nur Startseite + `legal.html`, nur Material aus dem Repo.
+- **Wesentliche Ergebnisse:**
+  - `index.html` neu: schwarzer Grund, große Anton-Überschrift, roter Kasten „Nächster Rave" mit
+    großem Datum (`.next-big`, wird vom Script aus `data-start` als „DD.MM." gesetzt), Termine als
+    Zeilenliste, Zitate groß. Keine Verläufe, Schatten, Rundungen, Animationen.
+  - Markup-Vertrag für die Routine unverändert: `.event-card` mit `data-start`/`data-end`,
+    `.event-date`, `.event-title`, optional `.event-sub`, `a.event-ticket`; JSON-LD unverändert und
+    mit den Karten konsistent (getestet). Neu in der Karte: `.event-date` enthält Datum, versteckt
+    `.sep` und `.zeit` („Start HH:MM Uhr"); Kastentext `.next-date` enthält Datum + Start.
+  - Tailwind-CDN aus `index.html` entfernt; neue lokale Schriften Anton und Barlow (SIL OFL 1.1,
+    aus `@fontsource`, nur woff2 übernommen). Inter/Space Grotesk bleiben für `legal.html`.
+  - `legal.html` §5 (Schriftarten) um Anton/Barlow ergänzt, „Stand: Dezember 2026"; sonst unverändert.
+  - Geprüft (Playwright, Chromium): Script-Logik mit simulierter Uhr (heute, nach 12.12., nach 26.12.,
+    2028), Betrieb ohne JavaScript, 1280/820/390 px ohne Horizontalscroll, Ticket-Button am Handy über
+    der Falz, keine JS-Fehler, JSON-LD parsebar.
+- **Wichtig für Nachfolger / Stolperfallen:**
+  - Das Foto `images/hero-bg.webp` wird per CSS nur auf Schwarzweiß gefiltert (Originaldatei unverändert).
+  - Förderer-Logos sind weiterhin Hotlinks auf Fremdserver (Datenschutz-Punkt, offen; lokal speichern wäre besser).
+  - Weiterhin offen: `og:image` fehlt.
+  - Die Datenschutzerklärung in `legal.html` nennt Tailwind (CDN) nur noch wegen `legal.html` selbst — entfällt, falls
+    `legal.html` ebenfalls umgestellt wird.
 
 ### claude/classic-night-abendkasse — Classic Nights nur Abendkasse, Kasten zeigt Badge statt Button
 - **Status:** gemerged — Inhalt vollständig in `main`; Branch kann gelöscht werden.

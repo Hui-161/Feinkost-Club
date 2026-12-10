@@ -23,7 +23,7 @@
     <meta property="og:locale" content="de_DE">
     <meta name="twitter:card" content="summary_large_image">
 
-    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preload" href="/fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 
     <!-- Strukturierte Daten: Organization (Club) -->
     <script type="application/ld+json">
@@ -324,311 +324,270 @@
     </script>
 
     <style>
-        /* Lokale Fonts statt Google Fonts CDN (DSGVO) */
-        @font-face {
-            font-family: 'Inter';
-            font-style: normal;
-            font-weight: 400;
-            font-display: swap;
-            src: url('/fonts/inter-v20-latin-regular.woff2') format('woff2');
-        }
-        @font-face {
-            font-family: 'Inter';
-            font-style: normal;
-            font-weight: 500;
-            font-display: swap;
-            src: url('/fonts/inter-v20-latin-500.woff2') format('woff2');
-        }
-        @font-face {
-            font-family: 'Inter';
-            font-style: normal;
-            font-weight: 700;
-  
-          font-display: swap;
-            src: url('/fonts/inter-v20-latin-700.woff2') format('woff2');
-        }
-        @font-face {
-            font-family: 'Space Grotesk';
-            font-style: normal;
-            font-weight: 700;
-            font-display: swap;
-            src: url('/fonts/space-grotesk-v22-latin-700.woff2') format('woff2');
-        }
+        /* Schriften lokal (DSGVO): Anton + Barlow, Lizenz SIL OFL 1.1, siehe fonts/OFL-*.txt */
+        @font-face { font-family: 'Anton'; font-weight: 400; font-display: swap; src: url('/fonts/anton-latin-400-normal.woff2') format('woff2'); }
+        @font-face { font-family: 'Barlow'; font-weight: 400; font-display: swap; src: url('/fonts/barlow-latin-400-normal.woff2') format('woff2'); }
+        @font-face { font-family: 'Barlow'; font-weight: 600; font-display: swap; src: url('/fonts/barlow-latin-600-normal.woff2') format('woff2'); }
+        @font-face { font-family: 'Barlow'; font-weight: 700; font-display: swap; src: url('/fonts/barlow-latin-700-normal.woff2') format('woff2'); }
 
-        :root {
-            --bg-dark: #050505;
-            --text-light: #f3f4f6;
-            --accent-gray: #374151;
-        }
-
-        body {
-            background-color: var(--bg-dark);
-            color: var(--text-light);
-            font-family: 'Inter', sans-serif;
-            -webkit-font-smoothing: antialiased;
-            background-image: linear-gradient(rgba(5, 5, 5, 0.82), rgba(5, 5, 5, 0.9)), url('/images/hero-bg.webp');
-            background-size: cover;
-            background-position: center;
-            background-attachment: fixed;
-            background-repeat: no-repeat;
-        }
-
-        .site-logo {
-            height: 48px;
-            width: auto;
-        }
-
-        @media (min-width: 768px) {
-            .site-logo {
-                height: 64px;
-            }
-        }
-
-        h1, h2, h3, .display-font {
-            font-family: 'Space Grotesk', sans-serif;
-        }
-
+        /* System: Wandplakat in Rot.
+           Farben:  Schwarz #000, Weiß #fff (Text, Linien), Grau #a8a8a8 (Nebentext), Rot #ee2b20 (Band „Nächster Rave", Ticket-Links).
+           Schrift: Anton (Headline, Datum, Titel), Barlow (Text).
+           Regeln:  keine Verläufe, Schatten, Rundungen, Karten, Animationen. Rot nur für Termin-Band und Ticket-Aktionen. */
+        :root { --pad: clamp(18px, 4vw, 56px); --mute: #a8a8a8; --red: #ee2b20; }
+        * { box-sizing: border-box; margin: 0; }
         [hidden] { display: none !important; }
+        html { background: #000; }
+        body { background: #000; color: #fff; font: 400 18px/1.45 'Barlow', sans-serif; -webkit-font-smoothing: antialiased; }
+        a { color: inherit; }
+        a:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+        .a { font-family: 'Anton', sans-serif; font-weight: 400; text-transform: uppercase; }
 
-        .brutalist-border {
-            border: 2px solid var(--text-light);
-        }
+        .top { display: flex; justify-content: space-between; align-items: center; padding: 20px var(--pad); }
+        .top img { height: 44px; width: auto; display: block; }
+        .top p { color: var(--mute); font-weight: 600; }
 
-        .brutalist-button {
-            border: 2px solid var(--text-light);
-            background: transparent;
-            color: var(--text-light);
-            text-transform: uppercase;
-            font-weight: bold;
-            transition: all 0.2s ease;
-        }
+        h1 { font-size: clamp(3rem, 14vw, 13.5rem); line-height: .88; letter-spacing: -.01em; padding: clamp(8px, 2vw, 24px) var(--pad) clamp(24px, 4vw, 56px); }
 
-        .brutalist-button:hover {
-            background: var(--text-light);
-            color: var(--bg-dark);
-        }
+        /* Kasten „Nächster Rave" */
+        .next { background: var(--red); color: #000; padding: clamp(24px, 4vw, 56px) var(--pad); display: grid; grid-template-columns: auto 1fr; gap: 12px clamp(24px, 4vw, 64px); align-items: end; }
+        .next-big { font-size: clamp(5.5rem, 23vw, 21rem); line-height: .8; letter-spacing: -.02em; }
+        .next .info { padding-bottom: .4rem; }
+        .next .k { font-weight: 700; margin-bottom: 6px; }
+        .next-title { font-size: clamp(2.2rem, 5.4vw, 5rem); line-height: .95; }
+        .next .m { margin-top: 10px; font-size: 1.1rem; }
+        .next .m + .m { margin-top: 2px; }
+        .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 64px; margin-top: 22px; padding: 0 34px; background: #000; color: #fff; font: 700 1.15rem 'Barlow', sans-serif; text-decoration: none; border: 3px solid #000; }
+        .btn:hover { background: transparent; color: #000; }
+        .next .btn:focus-visible, .next .next-abendkasse:focus-visible { outline-color: #000; }
+        .next-abendkasse { display: inline-flex; align-items: center; min-height: 64px; margin-top: 22px; padding: 0 28px; border: 3px solid #000; font: 700 1.15rem 'Barlow', sans-serif; }
 
-        .marquee-container {
-            overflow: hidden;
-            white-space: nowrap;
-            border-top: 1px solid var(--accent-gray);
-            border-bottom: 1px solid var(--accent-gray);
-            padding: 10px 0;
-        
-    margin-bottom: 3rem;
-        }
+        .pic img { display: block; width: 100%; aspect-ratio: 21 / 8; object-fit: cover; object-position: 60% 62%; filter: grayscale(1) brightness(2.5) contrast(1.15); }
 
-        .marquee-content {
-            display: inline-block;
-            animation: marquee 20s linear infinite;
-            font-family: 'Space Grotesk', sans-serif;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            font-size: 0.875rem;
-            color: #9ca3af;
-        }
+        .intro { padding: clamp(48px, 7vw, 104px) var(--pad) 0; max-width: 62rem; }
+        .intro .lead { font: 600 clamp(1.5rem, 3.2vw, 2.6rem) / 1.2 'Barlow', sans-serif; }
+        .intro p + p { margin-top: 18px; color: var(--mute); max-width: 44rem; }
 
-        @keyframes marquee {
-            0% { transform: translateX(0); }
-            100% { transform: translateX(-50%); }
+        /* Terminliste */
+        .list { padding: clamp(40px, 6vw, 88px) var(--pad) 0; }
+        .list h2 { font-size: clamp(2rem, 4vw, 3.4rem); margin-bottom: clamp(16px, 2vw, 28px); }
+        .row { display: grid; grid-template-columns: 17rem 1fr 13rem; gap: 6px 32px; align-items: center; padding: 26px 0; border-top: 2px solid #fff; }
+        .event-date { font-weight: 600; line-height: 1.3; }
+        .sep { display: none; }
+        .zeit { display: block; color: var(--mute); font-weight: 400; }
+        .event-title { font-size: clamp(2.2rem, 5.6vw, 4.8rem); line-height: .95; font-weight: 400; }
+        .event-sub { margin-top: 8px; color: var(--mute); font-size: 1rem; line-height: 1.4; }
+        .act { justify-self: end; }
+        .t { display: inline-block; padding: 13px 0; border-bottom: 3px solid var(--red); font-weight: 700; text-decoration: none; }
+        .t:hover { background: var(--red); color: #000; }
+        .no { color: var(--mute); font-weight: 600; }
+        .list-end { border-top: 2px solid #fff; }
+        .sammel { display: flex; align-items: center; justify-content: center; min-height: 64px; margin-top: 32px; border: 2px solid #fff; font: 700 1.15rem 'Barlow', sans-serif; text-decoration: none; }
+        .sammel:hover { background: #fff; color: #000; }
+        #events-empty { color: var(--mute); padding: 26px 0; }
+
+        /* Stimmen */
+        .voice { padding: clamp(56px, 8vw, 120px) var(--pad) 0; }
+        .voice > figure:first-child { max-width: 62rem; }
+        .voice > figure:first-child blockquote { font: 600 clamp(1.5rem, 3.2vw, 2.6rem) / 1.2 'Barlow', sans-serif; }
+        figcaption { margin-top: 14px; color: var(--mute); font-weight: 600; }
+        .voice-more { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin-top: clamp(40px, 5vw, 72px); padding-top: 28px; border-top: 1px solid #fff; }
+        .voice-more blockquote { font-size: 1.1rem; line-height: 1.45; }
+
+        footer { padding: clamp(48px, 7vw, 96px) var(--pad) 40px; display: grid; gap: 32px; color: var(--mute); font-weight: 600; }
+        .foerder p { margin-bottom: 10px; }
+        .logos { display: flex; flex-wrap: wrap; gap: 16px; }
+        .logo { display: inline-block; background: #fff; padding: 8px 12px; }
+        .logo img { display: block; height: 40px; width: auto; }
+        .fbottom { display: flex; justify-content: space-between; gap: 16px 40px; flex-wrap: wrap; }
+        .fbottom address { font-style: normal; }
+        footer a { text-decoration: none; }
+        footer a:hover { color: #fff; }
+        footer nav { display: flex; gap: 24px; flex-wrap: wrap; }
+
+        @media (max-width: 820px) {
+            .top img { height: 36px; }
+            h1 { font-size: 15.2vw; }
+            .next { grid-template-columns: 1fr; gap: 6px; }
+            .next-big { font-size: 30vw; }
+            .next .info { padding-top: 14px; }
+            .btn, .next-abendkasse { width: 100%; justify-content: center; }
+            .pic img { aspect-ratio: 16 / 8; }
+            .row { grid-template-columns: 1fr; gap: 4px; }
+            .act { justify-self: start; margin-top: 8px; }
+            .voice-more { grid-template-columns: 1fr; gap: 28px; }
         }
     </style>
 </head>
-<body class="min-h-screen flex flex-col items-center p-6 md:p-12">
+<body>
 
-    <header class="w-full max-w-4xl flex justify-between items-center mb-16 pt-4">
-        <img src="/images/logo.png" alt="Feinkost Club Logo" class="site-logo">
-        <div class="text-right text-xs md:text-sm text-gray-500 uppercase tracking-widest">
-            Ballenstedt / Harz
-        </div>
+    <header class="top">
+        <img src="/images/logo.png" alt="Feinkost Club Logo">
+        <p>Ballenstedt / Harz</p>
     </header>
 
-    <div class="w-full max-w-4xl marquee-container">
-        <div class="marquee-content">
-            TECHNO AUS DER FLEISCHEREI +++ ALLES SELBST GEBAUT +++ ROHER SOUND +++ BADEBORNER STRASSE 20A +++ TECHNO AUS DER FLEISCHEREI +++ ALLES SELBST GEBAUT +++ ROHER SOUND +++ BADEBORNER STRASSE 20A +++
-        </div>
-    </div>
+    <h1 class="a">Techno aus der Fleischerei.</h1>
 
-    <main class="w-full max-w-4xl space-y-24">
-        
+    <main>
+
         <!-- Inhalt wird vom Script am Seitenende aus der ersten kommenden .event-card gefüllt;
              der statische Inhalt hier ist nur der Fallback ohne JavaScript. -->
-        <section id="next-rave-box" class="brutalist-border p-6 md:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6" aria-labelledby="next-rave">
-            <div>
-                <div id="next-rave" class="next-date text-xs font-bold tracking-widest uppercase text-gray-400 mb-2">Nächster Rave · Sa, 12. Dezember 2026 · Start 22:00 Uhr</div>
-                <div class="next-title text-3xl md:text-4xl display-font font-bold uppercase leading-none">Vierte Dimension</div>
-                <div class="next-sub text-sm text-gray-300 mt-3">3 Floors · Techno / House / Melodic</div>
-            </div>
-            <a href="https://toduu.de/events/vierte-dimension" class="next-ticket brutalist-button block text-center px-8 py-5 text-sm tracking-[0.2em] md:shrink-0">
-                Tickets sichern
-            </a>
-            <span class="next-abendkasse block text-center px-8 py-5 text-sm tracking-[0.2em] uppercase font-bold text-gray-400 border-2 border-gray-700 md:shrink-0" hidden>
-                Nur Abendkasse
-            </span>
-        </section>
-
-        <section class="max-w-2xl">
-            <h1 class="text-xl md:text-2xl font-light leading-relaxed mb-6">
-                Ein junges Kollektiv hat aus der alten Fleischerei einen Technoclub gezimmert.
-            </h1>
-            <p class="text-gray-400 text-sm md:text-base leading-relaxed">
-                Wir planen aktuell mit ausgewählten Veranstaltungen im Jahr. Da, wo normalerweise nichts passiert, brummt jetzt der Bass. Aus Mangel wurde Kraft, aus der Provinz ein kultureller Fixpunkt.
-            </p>
-        </section>
-
-        <section class="grid grid-cols-1 md:grid-cols-2 gap-8 border-t border-gray-800 pt-12">
-            <div class="space-y-2">
-                <p class="text-sm italic text-gray-300">„Alles wurde selbst gebaut, gesprayt, geschweißt – nach Feierabend, neben regulären Jobs. Der Sound: roh. Die Vision: groß. Die Umsetzung: kompromisslos DIY.“</p>
-                <p class="text-xs uppercase tracking-widest text-gray-600">— FAZEmag</p>
-            </div>
-            <div class="space-y-2">
-                <p class="text-sm italic text-gray-300">„Weil hier klar wird: Kultur ist keine Frage der Stadtgröße, sondern der Idee. Hier hat ein ambitioniertes Team Bewährtes umgedreht: Der Leerstand wurde zur emotionalen und getanzten Bühne. Und da, wo normalerweise nichts passiert, brummt jetzt der Bass.“</p>
-                <p class="text-xs uppercase tracking-widest text-gray-600">— theclubmap</p>
-            </div>
-            <div class="space-y-2">
-                <p class="text-sm italic text-gray-300">„Die Feinkost schafft in Ballenstedt eine lebendige Community, die durch ein familiäres Flair und neue Perspektiven besticht.“</p>
-                <p class="text-xs uppercase tracking-widest text-gray-600">— Groove</p>
-            </div>
-            <div class="space-y-2">
-                <p class="text-sm italic text-gray-300">„Ein junges Kollektiv hat aus der alten Fleischerei einen Technoclub gezimmert: Die „Feinkost“. Zu den Parties kommen hunderte Gäste aus Ballenstedt und der Region. Das schafft nicht nur aufregende Nächte, sondern auf lange Sicht auch eine Bleibeperspektive für junge Menschen.“</p>
-                <p class="text-xs uppercase tracking-widest text-gray-600">— MDR (45min Dokumentation)</p>
+        <section id="next-rave-box" class="next" aria-labelledby="next-rave">
+            <div class="next-big a" aria-hidden="true">12.12.</div>
+            <div class="info">
+                <p id="next-rave" class="k">Nächster Rave</p>
+                <h2 class="next-title a">Vierte Dimension</h2>
+                <p class="next-date m">Sa, 12. Dezember 2026, Start 22:00 Uhr</p>
+                <p class="next-sub m">3 Floors, Techno / House / Melodic</p>
+                <a href="https://toduu.de/events/vierte-dimension" class="next-ticket btn">Tickets sichern</a>
+                <span class="next-abendkasse" hidden>Nur Abendkasse</span>
             </div>
         </section>
 
-        <section class="border-t border-gray-800 pt-12">
-            <h2 class="text-2xl display-font font-bold uppercase mb-8 tracking-wide">Nächste Raves</h2>
+        <div class="pic"><img src="/images/hero-bg.webp" alt="Die Fleischerei bei Nacht, beleuchtet hinter kahlen Ästen"></div>
+
+        <section class="intro">
+            <p class="lead">Ein junges Kollektiv hat aus der alten Fleischerei einen Technoclub gezimmert.</p>
+            <p>Wir planen aktuell mit ausgewählten Veranstaltungen im Jahr. Da, wo normalerweise nichts passiert, brummt jetzt der Bass. Aus Mangel wurde Kraft, aus der Provinz ein kultureller Fixpunkt.</p>
+        </section>
+
+        <section class="list" aria-labelledby="raves">
+            <h2 class="a" id="raves">Nächste Raves</h2>
             <!-- Pflege: Termine nur hier als .event-card eintragen (chronologisch), data-start/data-end im ISO-Format
                  mit Zeitzone. Das Script am Seitenende blendet abgelaufene Karten aus und füllt den Kasten
                  „Nächster Rave" oben automatisch mit der ersten kommenden Karte, die NICHT data-top="nein" trägt.
                  data-vorverkauf="nein" = kein Ticket-Button, Badge „Nur Abendkasse" (Classic Nights, Teenie-Partys);
                  data-top="nein" = nie im Kasten oben (nur Teenie-Partys). Vorverkauf über toduu gibt es nur für
-                 Sonderveranstaltungen. Die schema.org-Daten im <head> müssen von Hand mitgepflegt werden. -->
-            <div class="space-y-4 mb-10">
-                <div class="event-card brutalist-border p-4 md:p-6 flex flex-col md:flex-row justify-between md:items-center gap-4" data-start="2026-12-11T18:00:00+01:00" data-end="2026-12-11T22:00:00+01:00" data-vorverkauf="nein" data-top="nein">
+                 Sonderveranstaltungen. Die schema.org-Daten im <head> müssen von Hand mitgepflegt werden.
+                 Aufbau einer Karte: .event-date enthält Datum + (unsichtbares .sep) + .zeit „Start 22:00 Uhr";
+                 .event-title, optional .event-sub, und a.event-ticket bzw. span.no („Nur Abendkasse"). -->
+            <div>
+                <article class="event-card row" data-start="2026-12-11T18:00:00+01:00" data-end="2026-12-11T22:00:00+01:00" data-vorverkauf="nein" data-top="nein">
+                    <div class="event-date">Fr, 11. Dezember 2026<span class="sep">, </span><span class="zeit">Start 18:00 Uhr</span></div>
                     <div>
-                        <div class="event-date text-xs font-bold tracking-widest uppercase mb-1">Fr, 11. Dezember 2026 · Start 18:00 Uhr</div>
-                        <div class="event-title text-xl display-font font-bold uppercase">Teenie-Party</div>
-                        <div class="event-sub text-xs text-gray-400 mt-1">Kein Vorverkauf · Tickets nur an der Abendkasse</div>
+                        <h3 class="event-title a">Teenie-Party</h3>
+                    <p class="event-sub">Kein Vorverkauf, Tickets nur an der Abendkasse</p>
                     </div>
-                    <span class="inline-block text-center px-6 py-3 text-xs tracking-[0.2em] uppercase font-bold text-gray-400 border-2 border-gray-700 md:shrink-0">
-                        Nur Abendkasse
-                    </span>
-                </div>
-                <div class="event-card brutalist-border p-4 md:p-6 flex flex-col md:flex-row justify-between md:items-center gap-4" data-start="2026-12-12T22:00:00+01:00" data-end="2026-12-13T08:00:00+01:00">
+                    <div class="act"><span class="no">Nur Abendkasse</span></div>
+                </article>
+                <article class="event-card row" data-start="2026-12-12T22:00:00+01:00" data-end="2026-12-13T08:00:00+01:00">
+                    <div class="event-date">Sa, 12. Dezember 2026<span class="sep">, </span><span class="zeit">Start 22:00 Uhr</span></div>
                     <div>
-                        <div class="event-date text-xs font-bold tracking-widest uppercase mb-1">Sa, 12. Dezember 2026 · Start 22:00 Uhr</div>
-                        <div class="event-title text-xl display-font font-bold uppercase">Vierte Dimension</div>
-                        <div class="event-sub text-xs text-gray-400 mt-1">3 Floors · Techno / House / Melodic</div>
+                        <h3 class="event-title a">Vierte Dimension</h3>
+                    <p class="event-sub">3 Floors, Techno / House / Melodic</p>
                     </div>
-                    <a href="https://toduu.de/events/vierte-dimension" class="event-ticket brutalist-button inline-block text-center px-6 py-3 text-xs tracking-[0.2em] md:shrink-0">
-                        Tickets sichern
-                    </a>
-                </div>
-                <div class="event-card brutalist-border p-4 md:p-6 flex flex-col md:flex-row justify-between md:items-center gap-4" data-start="2026-12-26T22:00:00+01:00" data-end="2026-12-27T08:00:00+01:00" data-vorverkauf="nein">
+                    <div class="act"><a href="https://toduu.de/events/vierte-dimension" class="event-ticket t">Tickets sichern</a></div>
+                </article>
+                <article class="event-card row" data-start="2026-12-26T22:00:00+01:00" data-end="2026-12-27T08:00:00+01:00" data-vorverkauf="nein">
+                    <div class="event-date">Sa, 26. Dezember 2026<span class="sep">, </span><span class="zeit">Start 22:00 Uhr</span></div>
                     <div>
-                        <div class="event-date text-xs font-bold tracking-widest uppercase mb-1">Sa, 26. Dezember 2026 · Start 22:00 Uhr</div>
-                        <div class="event-title text-xl display-font font-bold uppercase">Classic Night</div>
-                        <div class="event-sub text-xs text-gray-400 mt-1">Kein Vorverkauf · Tickets nur an der Abendkasse</div>
+                        <h3 class="event-title a">Classic Night</h3>
+                    <p class="event-sub">Kein Vorverkauf, Tickets nur an der Abendkasse</p>
                     </div>
-                    <span class="inline-block text-center px-6 py-3 text-xs tracking-[0.2em] uppercase font-bold text-gray-400 border-2 border-gray-700 md:shrink-0">
-                        Nur Abendkasse
-                    </span>
-                </div>
-                <div class="event-card brutalist-border p-4 md:p-6 flex flex-col md:flex-row justify-between md:items-center gap-4" data-start="2027-02-06T22:00:00+01:00" data-end="2027-02-07T08:00:00+01:00">
+                    <div class="act"><span class="no">Nur Abendkasse</span></div>
+                </article>
+                <article class="event-card row" data-start="2027-02-06T22:00:00+01:00" data-end="2027-02-07T08:00:00+01:00">
+                    <div class="event-date">Sa, 06. Februar 2027<span class="sep">, </span><span class="zeit">Start 22:00 Uhr</span></div>
                     <div>
-                        <div class="event-date text-xs font-bold tracking-widest uppercase mb-1">Sa, 06. Februar 2027 · Start 22:00 Uhr</div>
-                        <div class="event-title text-xl display-font font-bold uppercase">Techno</div>
+                        <h3 class="event-title a">Techno</h3>
                     </div>
-                    <a href="https://toduu.de/org/68f11da1530230a886b98702" class="event-ticket brutalist-button inline-block text-center px-6 py-3 text-xs tracking-[0.2em] md:shrink-0">
-                        Tickets sichern
-                    </a>
-                </div>
-                <div class="event-card brutalist-border p-4 md:p-6 flex flex-col md:flex-row justify-between md:items-center gap-4" data-start="2027-04-03T22:00:00+02:00" data-end="2027-04-04T08:00:00+02:00">
+                    <div class="act"><a href="https://toduu.de/org/68f11da1530230a886b98702" class="event-ticket t">Tickets sichern</a></div>
+                </article>
+                <article class="event-card row" data-start="2027-04-03T22:00:00+02:00" data-end="2027-04-04T08:00:00+02:00">
+                    <div class="event-date">Sa, 03. April 2027<span class="sep">, </span><span class="zeit">Start 22:00 Uhr</span></div>
                     <div>
-                        <div class="event-date text-xs font-bold tracking-widest uppercase mb-1">Sa, 03. April 2027 · Start 22:00 Uhr</div>
-                        <div class="event-title text-xl display-font font-bold uppercase">Techno</div>
+                        <h3 class="event-title a">Techno</h3>
                     </div>
-                    <a href="https://toduu.de/org/68f11da1530230a886b98702" class="event-ticket brutalist-button inline-block text-center px-6 py-3 text-xs tracking-[0.2em] md:shrink-0">
-                        Tickets sichern
-                    </a>
-                </div>
-                <div class="event-card brutalist-border p-4 md:p-6 flex flex-col md:flex-row justify-between md:items-center gap-4" data-start="2027-06-05T22:00:00+02:00" data-end="2027-06-06T08:00:00+02:00">
+                    <div class="act"><a href="https://toduu.de/org/68f11da1530230a886b98702" class="event-ticket t">Tickets sichern</a></div>
+                </article>
+                <article class="event-card row" data-start="2027-06-05T22:00:00+02:00" data-end="2027-06-06T08:00:00+02:00">
+                    <div class="event-date">Sa, 05. Juni 2027<span class="sep">, </span><span class="zeit">Start 22:00 Uhr</span></div>
                     <div>
-                        <div class="event-date text-xs font-bold tracking-widest uppercase mb-1">Sa, 05. Juni 2027 · Start 22:00 Uhr</div>
-                        <div class="event-title text-xl display-font font-bold uppercase">Techno</div>
+                        <h3 class="event-title a">Techno</h3>
                     </div>
-                    <a href="https://toduu.de/org/68f11da1530230a886b98702" class="event-ticket brutalist-button inline-block text-center px-6 py-3 text-xs tracking-[0.2em] md:shrink-0">
-                        Tickets sichern
-                    </a>
-                </div>
-                <div class="event-card brutalist-border p-4 md:p-6 flex flex-col md:flex-row justify-between md:items-center gap-4" data-start="2027-09-11T22:00:00+02:00" data-end="2027-09-12T08:00:00+02:00">
+                    <div class="act"><a href="https://toduu.de/org/68f11da1530230a886b98702" class="event-ticket t">Tickets sichern</a></div>
+                </article>
+                <article class="event-card row" data-start="2027-09-11T22:00:00+02:00" data-end="2027-09-12T08:00:00+02:00">
+                    <div class="event-date">Sa, 11. September 2027<span class="sep">, </span><span class="zeit">Start 22:00 Uhr</span></div>
                     <div>
-                        <div class="event-date text-xs font-bold tracking-widest uppercase mb-1">Sa, 11. September 2027 · Start 22:00 Uhr</div>
-                        <div class="event-title text-xl display-font font-bold uppercase">Techno</div>
+                        <h3 class="event-title a">Techno</h3>
                     </div>
-                    <a href="https://toduu.de/org/68f11da1530230a886b98702" class="event-ticket brutalist-button inline-block text-center px-6 py-3 text-xs tracking-[0.2em] md:shrink-0">
-                        Tickets sichern
-                    </a>
-                </div>
-                <div class="event-card brutalist-border p-4 md:p-6 flex flex-col md:flex-row justify-between md:items-center gap-4" data-start="2027-12-11T22:00:00+01:00" data-end="2027-12-12T08:00:00+01:00">
+                    <div class="act"><a href="https://toduu.de/org/68f11da1530230a886b98702" class="event-ticket t">Tickets sichern</a></div>
+                </article>
+                <article class="event-card row" data-start="2027-12-11T22:00:00+01:00" data-end="2027-12-12T08:00:00+01:00">
+                    <div class="event-date">Sa, 11. Dezember 2027<span class="sep">, </span><span class="zeit">Start 22:00 Uhr</span></div>
                     <div>
-                        <div class="event-date text-xs font-bold tracking-widest uppercase mb-1">Sa, 11. Dezember 2027 · Start 22:00 Uhr</div>
-                        <div class="event-title text-xl display-font font-bold uppercase">Techno</div>
+                        <h3 class="event-title a">Techno</h3>
                     </div>
-                    <a href="https://toduu.de/org/68f11da1530230a886b98702" class="event-ticket brutalist-button inline-block text-center px-6 py-3 text-xs tracking-[0.2em] md:shrink-0">
-                        Tickets sichern
-                    </a>
-                </div>
-                <p id="events-empty" class="text-sm text-gray-400" hidden>
+                    <div class="act"><a href="https://toduu.de/org/68f11da1530230a886b98702" class="event-ticket t">Tickets sichern</a></div>
+                </article>
+                <p id="events-empty" hidden>
                     Aktuell keine weiteren Termine. Neue Raves werden hier angekündigt.
                 </p>
             </div>
-            <a href="https://toduu.de/org/68f11da1530230a886b98702" id="ticket-btn" class="brutalist-button block w-full text-center py-5 text-sm tracking-[0.2em]">
+            <a href="https://toduu.de/org/68f11da1530230a886b98702" id="ticket-btn" class="sammel">
                 Tickets auf toduu sichern
             </a>
         </section>
+
+        <section class="voice" aria-label="Stimmen zum Feinkost Club">
+            <figure>
+                <blockquote>„Alles wurde selbst gebaut, gesprayt, geschweißt – nach Feierabend, neben regulären Jobs. Der Sound: roh. Die Vision: groß. Die Umsetzung: kompromisslos DIY.“</blockquote>
+                <figcaption>FAZEmag</figcaption>
+            </figure>
+            <div class="voice-more">
+            <figure>
+                <blockquote>„Weil hier klar wird: Kultur ist keine Frage der Stadtgröße, sondern der Idee. Hier hat ein ambitioniertes Team Bewährtes umgedreht: Der Leerstand wurde zur emotionalen und getanzten Bühne. Und da, wo normalerweise nichts passiert, brummt jetzt der Bass.“</blockquote>
+                <figcaption>theclubmap</figcaption>
+            </figure>
+            <figure>
+                <blockquote>„Die Feinkost schafft in Ballenstedt eine lebendige Community, die durch ein familiäres Flair und neue Perspektiven besticht.“</blockquote>
+                <figcaption>Groove</figcaption>
+            </figure>
+            <figure>
+                <blockquote>„Ein junges Kollektiv hat aus der alten Fleischerei einen Technoclub gezimmert: Die „Feinkost“. Zu den Parties kommen hunderte Gäste aus Ballenstedt und der Region. Das schafft nicht nur aufregende Nächte, sondern auf lange Sicht auch eine Bleibeperspektive für junge Menschen.“</blockquote>
+                <figcaption>MDR (45min Dokumentation)</figcaption>
+            </figure>
+            </div>
+        </section>
+
     </main>
 
-    <footer class="w-full max-w-4xl mt-24 border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-start md:items-center gap-6 text-xs text-gray-500 uppercase tracking-widest">
-        <div class="w-full flex flex-col gap-3">
+    <footer>
+        <div class="foerder">
             <p>Gefördert von:</p>
-            <div class="flex flex-wrap gap-4
-                normal-case tracking-normal">
+            <div class="logos">
                 <a href="https://www.initiative-musik.de/"
                     target="_blank" rel="noreferrer"
-                    class="inline-block bg-white rounded px-3 py-2"
+                    class="logo"
                     aria-label="Initiative Musik">
                     <img
                         src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRgOhae239fPzU_SdNr7TU7110DxMnJsUsz01N5QDleehmaq59t9cDEdWw&amp;s=10"
-                        alt="Initiative Musik"
-                        class="h-10 w-auto block">
+                        alt="Initiative Musik">
                 </a>
                 <a href="https://www.kulturstaatsminister.de/"
                     target="_blank" rel="noreferrer"
-                    class="inline-block bg-white rounded px-3 py-2"
+                    class="logo"
                     aria-label="Beauftragte der Bundesregierung
                     für Kultur und Medien (BKM)">
                     <img
                         src="https://kulturstaatsminister.de/fileadmin/Logo/BKM_de_v2__Web_farbig.svg"
                         alt="Beauftragte der Bundesregierung
-                        für Kultur und Medien (BKM)"
-                        class="h-10 w-auto block">
+                        für Kultur und Medien (BKM)">
                 </a>
             </div>
         </div>
-        <div>
-            <p>Feinkost Club</p>
-            <p>Badeborner Straße 20a</p>
-            <p>06493 Ballenstedt</p>
-        </div>
-        
-        <div class="flex gap-6">
-            <a href="https://www.instagram.com/feinkost.club/" target="_blank" class="hover:text-white transition-colors">Instagram</a>
-            <a href="mailto:info@nightflightcrew.de" class="hover:text-white transition-colors">Mail</a>
-        </div>
-        
-        <div class="flex gap-4">
-            <a href="legal.html" class="hover:text-white transition-colors">Impressum & Datenschutz</a>
+        <div class="fbottom">
+            <address>
+                Feinkost Club<br>
+                Badeborner Straße 20a<br>
+                06493 Ballenstedt
+            </address>
+            <nav>
+                <a href="https://www.instagram.com/feinkost.club/" target="_blank" rel="noreferrer">Instagram</a>
+                <a href="mailto:info@nightflightcrew.de">Mail</a>
+                <a href="legal.html">Impressum &amp; Datenschutz</a>
+            </nav>
         </div>
     </footer>
 
@@ -659,7 +618,10 @@
         if (!box) { return; }
         function text(root, sel) { var el = root.querySelector(sel); return el ? el.textContent.trim() : ''; }
         function set(sel, value) { var el = box.querySelector(sel); if (el && value) { el.textContent = value; } }
-        set('.next-date', 'Nächster Rave · ' + text(next, '.event-date'));
+        // Große Datumszahl (TT.MM.) direkt aus data-start lesen, unabhängig von der Zeitzone des Besuchers.
+        var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(next.getAttribute('data-start') || '');
+        if (m) { set('.next-big', m[3] + '.' + m[2] + '.'); }
+        set('.next-date', text(next, '.event-date'));
         set('.next-title', text(next, '.event-title'));
         var sub = text(next, '.event-sub');
         var subEl = box.querySelector('.next-sub');
